@@ -3,12 +3,9 @@
 <html lang="uz">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport"
-    content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
   <meta name="theme-color" content="#101820">
-  <title>TRUCK SIMULATOR — Uzbekistan</title>
-
+  <title>Truck Simulator — Real Uzbekistan</title>
   <link rel="stylesheet" href="./style.css">
 
   <script type="importmap">
@@ -19,34 +16,73 @@
   }
   </script>
 </head>
-
 <body>
 
   <div id="game"></div>
 
-  <div id="hud">
-    <div class="brand">
-      TRUCK SIMULATOR
-      <small>REAL UZBEKISTAN</small>
+  <!-- BOSHLANG'ICH LOADING -->
+  <section id="boot-screen" class="screen">
+    <div class="logo">TRUCK SIMULATOR</div>
+    <h2>REAL UZBEKISTAN</h2>
+    <div class="loader"></div>
+    <p>O'YIN ISHGA TUSHMOQDA...</p>
+  </section>
+
+  <!-- TRUCK TANLASH -->
+  <section id="selection-screen" class="screen hidden">
+    <h1>TRUCK TANLASH</h1>
+    <p class="subtitle">O'zingizga yoqqan yuk mashinasini tanlang</p>
+
+    <div class="truck-card selected" id="volvo-card">
+      <div class="truck-icon">🚛</div>
+      <h2>VOLVO FH 750</h2>
+      <p>Heavy Truck</p>
+      <span class="available">AVAILABLE</span>
     </div>
 
-    <div class="dashboard">
-      <div class="speed">
-        <span id="speed">0</span>
-        <small>KM/H</small>
-      </div>
-      <div id="gear">N</div>
+    <div class="future-trucks">
+      <div class="locked">SCANIA <small>TEZ ORADA</small></div>
+      <div class="locked">MAN <small>TEZ ORADA</small></div>
+      <div class="locked">MERCEDES <small>TEZ ORADA</small></div>
     </div>
 
+    <button id="start-button">START GAME</button>
+    <p class="credit">3D model: Matheus.Molina · CC BY 4.0</p>
+  </section>
+
+  <!-- TRUCK YUKLANISHI -->
+  <section id="model-loading" class="screen hidden">
+    <h1 id="loading-title">VOLVO FH 750</h1>
+    <div class="truck-icon">🚛</div>
+    <h2 id="loading-detail">TRUCK YUKLANMOQDA...</h2>
+
+    <div class="progress-track">
+      <div id="progress-fill"></div>
+    </div>
+
+    <p id="progress-text">0%</p>
+    <p id="error-message"></p>
+
+    <button id="retry-button" class="hidden">QAYTA URINISH</button>
+    <button id="back-button" class="hidden">ORTGA</button>
+  </section>
+
+  <!-- O'YIN HUD -->
+  <div id="hud" class="hidden">
+    <div class="brand">TRUCK SIMULATOR</div>
+    <div class="speed">
+      <span id="speed">0</span>
+      <small>KM/H</small>
+    </div>
+    <div id="gear">N</div>
     <button id="camera">FPP / TPP</button>
   </div>
 
-  <div id="controls">
+  <div id="controls" class="hidden">
     <div class="steering">
       <button data-control="left">◀</button>
       <button data-control="right">▶</button>
     </div>
-
     <div class="pedals">
       <button data-control="brake">TORMOZ</button>
       <button data-control="gas">GAZ</button>
@@ -54,6 +90,5 @@
   </div>
 
   <script type="module" src="./game.js"></script>
-
 </body>
 </html>
