@@ -5,8 +5,7 @@ import { GLTFLoader } from
 "https://cdn.jsdelivr.net/npm/three@0.185.0/examples/jsm/loaders/GLTFLoader.js";
 
 // MODEL MANZILI
-const VOLVO_URL =
-"https://github.com/deltaforce20071013-prog/Truck-Simulator-Real-Uzbekistan/releases/download/v1.0.0/caminhao_volvo_fh_750.glb";
+const VOLVO_URL = "./models/caminhao_volvo_fh_750.glb";
 
 // HTML ELEMENTLAR
 const $ = id => document.getElementById(id);
