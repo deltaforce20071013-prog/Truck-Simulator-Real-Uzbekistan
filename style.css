@@ -330,3 +330,99 @@ html, body {
     padding: 6px;
   }
 }
+/* TELEFON EKRANIGA MOSLASH */
+html, body {
+  width: 100%;
+  height: 100%;
+  min-height: 100%;
+  overflow: hidden;
+}
+
+.screen {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  height: 100dvh;
+  overflow-x: hidden;
+  overflow-y: auto;
+  justify-content: flex-start;
+  padding: 12px 12px 24px;
+  padding-top: max(12px, env(safe-area-inset-top));
+  padding-bottom: max(24px, env(safe-area-inset-bottom));
+}
+
+#selection-screen h1 {
+  font-size: clamp(22px, 5vw, 34px);
+  margin: 8px 0;
+}
+
+#selection-screen .subtitle {
+  font-size: 13px;
+  margin-bottom: 12px;
+}
+
+.truck-card {
+  width: min(330px, 94vw);
+  padding: 10px;
+  margin-bottom: 8px;
+}
+
+.truck-icon {
+  font-size: 40px;
+  margin: 4px;
+}
+
+.future-trucks {
+  gap: 6px;
+  margin: 6px 0 10px;
+}
+
+.locked {
+  padding: 8px;
+}
+
+#start-button {
+  display: block;
+  width: min(320px, 90vw);
+  min-height: 54px;
+  flex-shrink: 0;
+  margin: 10px auto;
+  font-size: 17px;
+  position: relative;
+  z-index: 20;
+}
+
+.credit {
+  margin: 5px 0;
+  padding-bottom: 8px;
+}
+
+@media (max-height: 500px) {
+  .screen {
+    padding-top: 5px;
+  }
+
+  #selection-screen h1 {
+    font-size: 21px;
+    margin: 4px;
+  }
+
+  .truck-card {
+    padding: 5px;
+  }
+
+  .truck-icon {
+    font-size: 28px;
+    margin: 2px;
+  }
+
+  .future-trucks {
+    margin: 3px 0;
+  }
+
+  #start-button {
+    min-height: 46px;
+    margin: 5px auto;
+  }
+}
