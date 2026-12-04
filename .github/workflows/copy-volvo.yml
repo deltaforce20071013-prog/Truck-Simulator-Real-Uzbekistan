@@ -1,0 +1,28 @@
+name: Copy Volvo model
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  copy-model:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Download Volvo
+        run: |
+          mkdir -p models
+          curl -fL --retry 3 \
+            -o models/caminhao_volvo_fh_750.glb \
+            "https://github.com/deltaforce20071013-prog/Truck-Simulator-Real-Uzbekistan/releases/download/v1.0.0/caminhao_volvo_fh_750.glb"
+
+      - name: Save model
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add models/caminhao_volvo_fh_750.glb
+          git commit -m "Add Volvo model" || true
+          git push
