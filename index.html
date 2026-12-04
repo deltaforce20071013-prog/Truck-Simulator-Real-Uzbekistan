@@ -3,11 +3,19 @@
 <html lang="uz">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"
+  >
+
   <meta name="theme-color" content="#101820">
+
   <title>Truck Simulator — Real Uzbekistan</title>
+
   <link rel="stylesheet" href="./style.css">
 
+  <!-- THREE.JS IMPORT MAP -->
   <script type="importmap">
   {
     "imports": {
@@ -16,79 +24,174 @@
   }
   </script>
 </head>
+
 <body>
 
+  <!-- GAME BACKGROUND -->
   <div id="game"></div>
 
-  <!-- BOSHLANG'ICH LOADING -->
-  <section id="boot-screen" class="screen hidden">
-    <div class="logo">TRUCK SIMULATOR</div>
-    <h2>REAL UZBEKISTAN</h2>
-    <div class="loader"></div>
-    <p>O'YIN ISHGA TUSHMOQDA...</p>
+  <!-- STARTUP SCREEN -->
+  <section id="boot-screen" class="screen">
+    <div class="logo">🚛</div>
+    <h1>TRUCK SIMULATOR</h1>
+    <p>REAL UZBEKISTAN</p>
+    <div class="boot-loading">O‘YIN YUKLANMOQDA...</div>
   </section>
 
-  <!-- TRUCK TANLASH -->
-  <section id="selection-screen" class="screen">
+  <!-- TRUCK SELECTION -->
+  <section id="selection-screen" class="screen hidden">
+
     <h1>TRUCK TANLASH</h1>
-    <p class="subtitle">O'zingizga yoqqan yuk mashinasini tanlang</p>
+    <p class="subtitle">O‘zingizga yoqqan yuk mashinasini tanlang</p>
 
     <div class="truck-card selected" id="volvo-card">
+
       <div class="truck-icon">🚛</div>
+
       <h2>VOLVO FH 750</h2>
-      <p>Heavy Truck</p>
+
+      <p>750 HP · HEAVY TRUCK</p>
+
       <span class="available">AVAILABLE</span>
+
     </div>
 
     <div class="future-trucks">
-      <div class="locked">SCANIA <small>TEZ ORADA</small></div>
-      <div class="locked">MAN <small>TEZ ORADA</small></div>
-      <div class="locked">MERCEDES <small>TEZ ORADA</small></div>
+
+      <div class="locked">🔒 SCANIA</div>
+      <div class="locked">🔒 MAN</div>
+      <div class="locked">🔒 MERCEDES</div>
+      <div class="locked">🔒 DAF</div>
+
     </div>
 
-    <button id="start-button">START GAME</button>
-    <p class="credit">3D model: Matheus.Molina · CC BY 4.0</p>
+    <button id="start-button">
+      START GAME
+    </button>
+
+    <p class="credit">
+      TRUCK SIMULATOR REAL UZBEKISTAN
+    </p>
+
   </section>
 
-  <!-- TRUCK YUKLANISHI -->
+  <!-- MODEL LOADING -->
   <section id="model-loading" class="screen hidden">
-    <h1 id="loading-title">VOLVO FH 750</h1>
-    <div class="truck-icon">🚛</div>
-    <h2 id="loading-detail">TRUCK YUKLANMOQDA...</h2>
 
-    <div class="progress-track">
-      <div id="progress-fill"></div>
+    <h2 id="loading-title">VOLVO FH 750</h2>
+
+    <p id="loading-detail">
+      TRUCK YUKLANMOQDA...
+    </p>
+
+    <div class="progress-container">
+      <div class="progress-background">
+        <div id="progress-fill"></div>
+      </div>
+
+      <p id="progress-text">0%</p>
     </div>
 
-    <p id="progress-text">0%</p>
     <p id="error-message"></p>
 
-    <button id="retry-button" class="hidden">QAYTA URINISH</button>
-    <button id="back-button" class="hidden">ORTGA</button>
+    <button id="retry-button" class="hidden">
+      QAYTA URINISH
+    </button>
+
+    <button id="back-button" class="hidden">
+      ORQAGA
+    </button>
+
   </section>
 
-  <!-- O'YIN HUD -->
+  <!-- HUD -->
   <div id="hud" class="hidden">
-    <div class="brand">TRUCK SIMULATOR</div>
-    <div class="speed">
-      <span id="speed">0</span>
-      <small>KM/H</small>
+
+    <div class="hud-panel">
+
+      <div class="speed-box">
+        <span id="speed">0</span>
+        <small>KM/H</small>
+      </div>
+
+      <div class="gear-box">
+        <span id="gear">N</span>
+        <small>GEAR</small>
+      </div>
+
     </div>
-    <div id="gear">N</div>
-    <button id="camera">FPP / TPP</button>
+
+    <button id="camera" class="camera-button">
+      KAMERA
+    </button>
+
   </div>
 
+  <!-- MOBILE CONTROLS -->
   <div id="controls" class="hidden">
-    <div class="steering">
-      <button data-control="left">◀</button>
-      <button data-control="right">▶</button>
+
+    <div class="steering-controls">
+
+      <button
+        class="control-button steering"
+        data-control="left"
+      >
+        ◀
+      </button>
+
+      <button
+        class="control-button steering"
+        data-control="right"
+      >
+        ▶
+      </button>
+
     </div>
-    <div class="pedals">
-      <button data-control="brake">TORMOZ</button>
-      <button data-control="gas">GAZ</button>
+
+    <div class="pedal-controls">
+
+      <button
+        class="control-button brake"
+        data-control="brake"
+      >
+        TORMOZ
+      </button>
+
+      <button
+        class="control-button gas"
+        data-control="gas"
+      >
+        GAZ
+      </button>
+
+    </div>
+
+  </div>
+
+  <!-- MOBILE ORIENTATION WARNING -->
+  <div id="rotate-warning">
+    <div>
+      <div class="rotate-icon">📱</div>
+      <h2>TELEFONNI GORIZONTAL AYLANTIRING</h2>
+      <p>O‘yin landscape rejimida ishlaydi</p>
     </div>
   </div>
 
+  <!-- SHOW MENU EVEN IF GAME MODULE LOADS SLOWLY -->
+  <script>
+    window.addEventListener("DOMContentLoaded", () => {
+      setTimeout(() => {
+        document.getElementById("boot-screen")
+          ?.classList.add("hidden");
+
+        document.getElementById("selection-screen")
+          ?.classList.remove("hidden");
+      }, 1200);
+    });
+  </script>
+
+  <!-- GAME SCRIPT -->
   <script type="module" src="./game.js"></script>
+
 </body>
 </html>
